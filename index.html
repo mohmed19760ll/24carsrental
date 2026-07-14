@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Premium Car Rental</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  /* ---- Theme variables driven by siteConfig.primaryColor (set via JS below) ---- */
+  :root{
+    --primary: #E25C1D;
+    --primary-dark: #B8480F;
+    --bg-base: #0B0D10;
+    --bg-surface: #14171C;
+    --bg-surface-2: #1B1F26;
+    --text-hi: #F4F2ED;
+    --text-lo: #9A9A94;
+    --line: rgba(244,242,237,0.08);
+  }
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg-base);color:var(--text-hi);font-family:'Inter',system-ui,-apple-system,sans-serif;}
+  .accent{color:var(--primary);}
+  .bg-accent{background:var(--primary);}
+  .border-accent{border-color:var(--primary);}
+  .btn-primary{background:var(--primary);transition:transform .15s, background .15s;}
+  .btn-primary:hover{background:var(--primary-dark);}
+  .btn-primary:active{transform:scale(0.97);}
+  .card-surface{background:var(--bg-surface);border:1px solid var(--line);}
+  .skeleton{background:linear-gradient(90deg, var(--bg-surface) 25%, var(--bg-surface-2) 37%, var(--bg-surface) 63%);background-size:400% 100%;animation:skel 1.2s ease infinite;}
+  @keyframes skel{0%{background-position:100% 50%}100%{background-position:0 50%}}
+  .fade-in{animation:fadeIn .4s ease both;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  ::-webkit-scrollbar{height:6px;width:6px;}
+  ::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px;}
+  /* mobile sticky whatsapp bar spacing */
+  @media (max-width: 767px){ body{ padding-bottom: 76px; } }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     SITE CONFIG — swap this whole object per client. Everything
+     on the page (copy, colors, cars, contact info) renders from it.
+     ============================================================ -->
+<script>
+const siteConfig = {
+  brandName: "24 Cars Rental",
+  logoText: "24", // used if no logoUrl provided
+  logoUrl: "",     // set an image URL to use a real logo instead
+  primaryColor: "#C9A24B",
+  primaryColorDark: "#A3812F",
+  whatsAppNumber: "971555544179", // digits only, no + or spaces
+  contactEmail: "info@24carsrent.com",
+  phoneDisplay: "+971 55 554 4179",
+  location: "Sharjah, UAE",
+  address: "S.N.: 03, Al Estiqlal St, Al Manakh, Sharjah, UAE",
+  socials: {
+    instagram: "https://www.instagram.com/24carsrent",
+    facebook: "https://www.facebook.com/24CarsRent",
+    twitter: "https://twitter.com/24CarsRent"
+  },
+  heroHeadline: "Premium cars. Unbeatable rates.",
+  heroSub: "Book your next ride in Sharjah and Dubai in under a minute — no calls, no waiting.",
+  cars: [
+    { id: 1, name: "Hyundai Sonata", type: "Sedan", specs: { seats: 5, transmission: "Auto", engine: "2.4L" }, pricePerDay: 79, image: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80" },
+    { id: 2, name: "Kia Rio", type: "Sedan", specs: { seats: 5, transmission: "Auto", engine: "1.6L" }, pricePerDay: 69, image: "https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=800&q=80" },
+    { id: 3, name: "Chevrolet Malibu", type: "Sedan", specs: { seats: 5, transmission: "Auto", engine: "2.0L" }, pricePerDay: 89, image: "https://images.unsplash.com/photo-1494905998402-395d579af36f?auto=format&fit=crop&w=800&q=80" },
+    { id: 4, name: "Kia Soul", type: "SUV", specs: { seats: 5, transmission: "Auto", engine: "2.0L" }, pricePerDay: 89, image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80" }
+  ],
+  testimonials: [
+    { name: "Michael Donovan", rating: 5, text: "Vehicles are always in excellent condition and the rates are unbeatable. Booking was effortless." },
+    { name: "Laura Bethany", rating: 5, text: "Consistently outstanding service, whether I need something for a special occasion or a family trip." },
+    { name: "Ahmed Al-Khalifa", rating: 5, text: "Seamless process from start to finish. Attention to detail really sets them apart." }
+  ]
+};
+</script>
+
+<!-- ============================================================
+     NAVIGATION — sticky header with logo + instant call button
+     ============================================================ -->
+<header class="sticky top-0 z-50 backdrop-blur-md bg-[#0B0D10]/85 border-b" style="border-color:var(--line);">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <div id="logoSlot" class="flex items-center gap-2 font-semibold text-lg"></div>
+    <div class="flex items-center gap-3">
+      <a id="navCallBtn" href="#" class="hidden sm:flex items-center gap-2 text-sm text-[--text-lo] hover:text-[--text-hi] transition">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span id="navPhoneText"></span>
+      </a>
+      <a id="navBookBtn" href="#" target="_blank" class="btn-primary text-black text-sm font-semibold px-4 py-2 rounded-lg">Book now</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO — headline, sub, quick type filter
+     ============================================================ -->
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 -z-10">
+    <div class="w-full h-full bg-[#0B0D10]" style="background-image:radial-gradient(ellipse at top, var(--bg-surface), var(--bg-base) 60%);"></div>
+  </div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-10 sm:pt-20 sm:pb-14">
+    <p id="heroEyebrow" class="text-xs uppercase tracking-widest font-medium accent mb-4"></p>
+    <h1 id="heroHeadline" class="text-4xl sm:text-6xl font-bold leading-[1.05] max-w-2xl"></h1>
+    <p id="heroSub" class="mt-5 text-[--text-lo] text-base sm:text-lg max-w-lg"></p>
+
+    <!-- Type filter -->
+    <div class="mt-8 flex flex-wrap gap-2" id="filterBar"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FLEET GRID — rendered from siteConfig.cars
+     ============================================================ -->
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+  <div class="flex items-end justify-between mb-6">
+    <h2 class="text-2xl font-bold">Our fleet</h2>
+    <span id="fleetCount" class="text-sm text-[--text-lo]"></span>
+  </div>
+  <div id="fleetGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE US
+     ============================================================ -->
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t" style="border-color:var(--line);">
+  <h2 class="text-2xl font-bold mb-8">Why rent with us</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+    <div class="card-surface rounded-2xl p-6">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="accent mb-4"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+      <h3 class="font-semibold mb-2">Fast delivery</h3>
+      <p class="text-sm text-[--text-lo]">Get your car brought to your door across Dubai and Sharjah, usually within the hour.</p>
+    </div>
+    <div class="card-surface rounded-2xl p-6">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="accent mb-4"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <h3 class="font-semibold mb-2">24/7 support</h3>
+      <p class="text-sm text-[--text-lo]">Real people on WhatsApp any time of day, no call centers or hold music.</p>
+    </div>
+    <div class="card-surface rounded-2xl p-6">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="accent mb-4"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+      <h3 class="font-semibold mb-2">No hidden fees</h3>
+      <p class="text-sm text-[--text-lo]">The price you're quoted is the price you pay. Deposit and mileage terms shown upfront.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t" style="border-color:var(--line);">
+  <h2 class="text-2xl font-bold mb-8">What customers say</h2>
+  <div id="testimonialGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-5"></div>
+</section>
+
+<!-- ============================================================
+     QUOTE FORM
+     ============================================================ -->
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t" style="border-color:var(--line);">
+  <div class="card-surface rounded-2xl p-6 sm:p-10 grid sm:grid-cols-2 gap-8 items-center">
+    <div>
+      <h2 class="text-2xl font-bold mb-3">Get a quote</h2>
+      <p class="text-[--text-lo] text-sm">Tell us what you need and we'll reply on WhatsApp with pricing and availability — no CAPTCHA, no waiting on hold.</p>
+    </div>
+    <form id="quoteForm" class="space-y-3">
+      <input required type="text" id="qName" placeholder="Your name" class="w-full bg-[--bg-surface-2] border rounded-lg px-4 py-3 text-sm outline-none focus:border-accent" style="border-color:var(--line);">
+      <input required type="tel" id="qPhone" placeholder="Phone number" class="w-full bg-[--bg-surface-2] border rounded-lg px-4 py-3 text-sm outline-none focus:border-accent" style="border-color:var(--line);">
+      <select id="qCar" class="w-full bg-[--bg-surface-2] border rounded-lg px-4 py-3 text-sm outline-none focus:border-accent" style="border-color:var(--line);"></select>
+      <button type="submit" class="btn-primary w-full text-black font-semibold rounded-lg py-3">Send via WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t" style="border-color:var(--line);">
+  <div class="grid sm:grid-cols-3 gap-8 text-sm">
+    <div>
+      <div id="footerLogoSlot" class="font-semibold text-lg mb-3"></div>
+      <p id="footerLocation" class="text-[--text-lo]"></p>
+    </div>
+    <div>
+      <h4 class="font-medium mb-3">Contact</h4>
+      <p id="footerPhone" class="text-[--text-lo] mb-1"></p>
+      <p id="footerEmail" class="text-[--text-lo]"></p>
+    </div>
+    <div>
+      <h4 class="font-medium mb-3">Follow us</h4>
+      <div id="footerSocials" class="flex gap-4 text-[--text-lo]"></div>
+    </div>
+  </div>
+  <p class="text-xs text-[--text-lo] mt-10">© <span id="footerYear"></span> — built for speed.</p>
+</footer>
+
+<!-- ============================================================
+     MOBILE STICKY WHATSAPP BAR
+     ============================================================ -->
+<div class="fixed bottom-0 left-0 right-0 z-50 sm:hidden border-t backdrop-blur-md bg-[#0B0D10]/90" style="border-color:var(--line);">
+  <a id="stickyWhatsapp" href="#" target="_blank" class="btn-primary flex items-center justify-center gap-2 text-black font-semibold py-3 mx-4 my-2 rounded-xl">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.39 1.26 4.81L2 22l5.44-1.36a9.9 9.9 0 0 0 4.6 1.15h.01c5.46 0 9.9-4.45 9.9-9.9C21.96 6.45 17.5 2 12.04 2zm5.8 14.05c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.16-4.94-4.35-.15-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.12.99 2.05 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.68.79 1.97.94.29.14.48.21.55.33.07.13.07.72-.17 1.4z"/></svg>
+    <span id="stickyWhatsappText">Book on WhatsApp</span>
+  </a>
+</div>
+
+<!-- Floating WhatsApp button, desktop -->
+<a id="floatingWhatsapp" href="#" target="_blank" class="hidden sm:flex fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full btn-primary text-black items-center justify-center shadow-lg">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.39 1.26 4.81L2 22l5.44-1.36a9.9 9.9 0 0 0 4.6 1.15h.01c5.46 0 9.9-4.45 9.9-9.9C21.96 6.45 17.5 2 12.04 2zm5.8 14.05c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.16-4.94-4.35-.15-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.12.99 2.05 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.68.79 1.97.94.29.14.48.21.55.33.07.13.07.72-.17 1.4z"/></svg>
+</a>
+
+<script>
+/* ============================================================
+   RENDER ENGINE — everything below reads siteConfig and paints
+   the DOM. Swap siteConfig above and reload to re-skin the site.
+   ============================================================ */
+
+// --- Inject theme colors as CSS custom properties ---
+document.documentElement.style.setProperty('--primary', siteConfig.primaryColor);
+document.documentElement.style.setProperty('--primary-dark', siteConfig.primaryColorDark || siteConfig.primaryColor);
+
+// --- Helpers ---
+const waLink = (message) => `https://wa.me/${siteConfig.whatsAppNumber}?text=${encodeURIComponent(message)}`;
+const carWaMessage = (carName) => `Hi ${siteConfig.brandName}, I'm interested in renting the ${carName}. Is it available?`;
+
+// --- Logo (header + footer) ---
+function renderLogo(target){
+  if (siteConfig.logoUrl) {
+    target.innerHTML = `<img src="${siteConfig.logoUrl}" alt="${siteConfig.brandName}" class="h-8 w-auto">`;
+  } else {
+    target.innerHTML = `<span class="w-8 h-8 rounded-lg bg-accent text-black flex items-center justify-center font-bold">${siteConfig.logoText}</span><span>${siteConfig.brandName}</span>`;
+  }
+}
+renderLogo(document.getElementById('logoSlot'));
+renderLogo(document.getElementById('footerLogoSlot'));
+
+// --- Nav call + book buttons ---
+document.getElementById('navCallBtn').href = `tel:+${siteConfig.whatsAppNumber}`;
+document.getElementById('navPhoneText').textContent = siteConfig.phoneDisplay;
+document.getElementById('navBookBtn').href = waLink(`Hi ${siteConfig.brandName}, I'd like to book a car.`);
+
+// --- Hero copy ---
+document.getElementById('heroEyebrow').textContent = siteConfig.location + ' · 24/7';
+document.getElementById('heroHeadline').textContent = siteConfig.heroHeadline;
+document.getElementById('heroSub').textContent = siteConfig.heroSub;
+
+// --- Fleet filter state ---
+let activeFilter = 'All';
+const carTypes = ['All', ...new Set(siteConfig.cars.map(c => c.type))];
+
+function renderFilterBar(){
+  const bar = document.getElementById('filterBar');
+  bar.innerHTML = carTypes.map(type => `
+    <button data-type="${type}"
+      class="filter-btn px-4 py-2 rounded-full text-sm font-medium border transition
+      ${type === activeFilter ? 'bg-accent text-black border-accent' : 'text-[--text-lo] border-[--line] hover:text-[--text-hi]'}">
+      ${type}
+    </button>`).join('');
+  bar.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.type;
+      renderFilterBar();
+      renderFleet();
+    });
+  });
+}
+
+// --- Spec icons (inline SVG, no icon library) ---
+const specIcon = {
+  seats: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6M6 18v2M18 18v2M4 12V6a2 2 0 0 1 2-2h4"/></svg>',
+  transmission: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',
+  engine: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2-3h6l2 3h4M7 12v5h10v-5"/></svg>'
+};
+
+// --- Fleet grid ---
+function renderFleet(){
+  const grid = document.getElementById('fleetGrid');
+  const cars = siteConfig.cars.filter(c => activeFilter === 'All' || c.type === activeFilter);
+  document.getElementById('fleetCount').textContent = `${cars.length} available`;
+
+  grid.innerHTML = cars.map(car => `
+    <div class="card-surface rounded-2xl overflow-hidden fade-in">
+      <div class="relative aspect-[4/3] skeleton" data-img-wrap>
+        <img src="${car.image}" alt="${car.name}" loading="lazy"
+          class="w-full h-full object-cover relative z-10 opacity-0 transition-opacity duration-300"
+          onload="this.style.opacity=1; this.parentElement.classList.remove('skeleton')">
+        <span class="absolute top-3 left-3 z-20 bg-black/60 text-white text-xs font-medium px-2.5 py-1 rounded-full">${car.type}</span>
+      </div>
+      <div class="p-4">
+        <h3 class="font-semibold text-base mb-2">${car.name}</h3>
+        <div class="flex gap-3 text-xs text-[--text-lo] mb-3">
+          <span class="flex items-center gap-1">${specIcon.seats}${car.specs.seats}</span>
+          <span class="flex items-center gap-1">${specIcon.transmission}${car.specs.transmission}</span>
+          <span class="flex items-center gap-1">${specIcon.engine}${car.specs.engine}</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <div><span class="text-lg font-bold">${car.pricePerDay}</span> <span class="text-xs text-[--text-lo]">AED/day</span></div>
+        </div>
+        <a href="${waLink(carWaMessage(car.name))}" target="_blank"
+          class="btn-primary mt-4 w-full flex items-center justify-center text-black font-semibold py-3 rounded-lg text-sm">
+          Book via WhatsApp
+        </a>
+      </div>
+    </div>
+  `).join('');
+}
+
+renderFilterBar();
+renderFleet();
+
+// --- Testimonials ---
+const starIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="accent"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>';
+document.getElementById('testimonialGrid').innerHTML = siteConfig.testimonials.map(t => `
+  <div class="card-surface rounded-2xl p-6">
+    <div class="flex gap-1 mb-3">${starIcon.repeat(t.rating)}</div>
+    <p class="text-sm text-[--text-lo] mb-4">"${t.text}"</p>
+    <p class="text-sm font-medium">${t.name}</p>
+  </div>
+`).join('');
+
+// --- Quote form select options ---
+document.getElementById('qCar').innerHTML = siteConfig.cars.map(c => `<option value="${c.name}">${c.name} — ${c.pricePerDay} AED/day</option>`).join('');
+
+// --- Quote form submit -> WhatsApp ---
+document.getElementById('quoteForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('qName').value.trim();
+  const phone = document.getElementById('qPhone').value.trim();
+  const car = document.getElementById('qCar').value;
+  const message = `Hi ${siteConfig.brandName}, I'd like a quote.\nName: ${name}\nPhone: ${phone}\nCar: ${car}`;
+  window.open(waLink(message), '_blank');
+});
+
+// --- Footer contact + socials ---
+document.getElementById('footerLocation').textContent = siteConfig.address;
+document.getElementById('footerPhone').textContent = siteConfig.phoneDisplay;
+document.getElementById('footerEmail').textContent = siteConfig.contactEmail;
+document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+const socialIcon = {
+  instagram: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>',
+  facebook: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
+  twitter: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>'
+};
+document.getElementById('footerSocials').innerHTML = Object.entries(siteConfig.socials).map(([key, url]) => `
+  <a href="${url}" target="_blank" class="hover:text-[--text-hi] transition">${socialIcon[key] || ''}</a>
+`).join('');
+
+// --- Sticky mobile + floating WhatsApp buttons ---
+const genericWa = waLink(`Hi ${siteConfig.brandName}, I'd like to book a car.`);
+document.getElementById('stickyWhatsapp').href = genericWa;
+document.getElementById('floatingWhatsapp').href = genericWa;
+</script>
+</body>
+</html>
